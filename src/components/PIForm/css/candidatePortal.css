@@ -1,0 +1,2405 @@
+:root {
+  --danger: #dc3545;
+  --success: #198754;
+  --warning: #ffb020;
+  --muted: #6c757d;
+  --border: #e9ecef;
+  --bg-verified: #e9f7ef;
+  /* pale green */
+  --bg-unverified: #fff6f6;
+  /* pale red/pink */
+  --bg-pending: #fff9ec;
+  /* pale yellow */
+}
+
+.candidate-docs {
+  .portal-sidebar {
+    width: 100%;
+    /* border-right: 1px solid #e5e5e5; */
+    /* Reduced top/bottom padding */
+    padding: 16px 16px;
+    background: #fafafa;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .progress-steps {
+    list-style: none;
+    /* Reduced margin */
+    margin: 0;
+    padding: 0;
+    position: relative;
+
+    .expand-icon {
+      display: none !important;
+    }
+  }
+
+  /* Master Vertical Line */
+  /* .progress-steps::before {
+    content: "";
+    position: absolute;
+    top: 24px;
+    left: 12px;
+    width: 1px;
+    height: calc(100% - 24px);
+    background: #e0e0e0;
+    z-index: 0;
+  } */
+
+  /* Vertical line segment for each section */
+  .progress-steps>li {
+    position: relative;
+  }
+
+  .progress-steps>li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    /* Adjusted top offset for tighter steps */
+    top: 30px;
+    left: 13px;
+    width: 2px;
+    height: calc(100% - 12px);
+    background: #e0e0e0;
+    z-index: 1;
+  }
+
+  .progress-steps>li.completed:not(:last-child)::after,
+  .progress-steps>li.active:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 28px;
+    left: 13px;
+    width: 2px;
+    height: calc(100% - 12px);
+    background: #0d6efd;
+  }
+
+  /* Special handling for last section if it's active/completed */
+  .progress-steps>li:last-child.completed::after,
+  .progress-steps>li:last-child.active::after,
+  .progress-steps>li:last-child.pending::after {
+    content: "";
+    position: absolute;
+    /* Adjusted top offset for tighter steps */
+    top: 24px;
+    left: 12px;
+    /* Thinner line for elegance */
+    width: 1px;
+    bottom: 0;
+    background: #0d6efd;
+    z-index: 1;
+    display: none !important;
+  }
+
+  .progress-step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    /* Tighter vertical padding */
+    padding: 6px 4px 6px 0;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+    z-index: 1;
+  }
+
+  .progress-step:hover {
+    background: rgba(13, 110, 253, 0.05);
+  }
+
+
+  .step-icon {
+    /* Maintained size */
+    font-size: 18px;
+  }
+
+  .step-icon.completed {
+    color: #28a745;
+  }
+
+  .step-icon.pending {
+    color: #ffc107;
+  }
+ .step-icon.rejected {
+    color: #ff0707;
+  }
+   .step-icon.accepted {
+    color: #3b0c86;
+  }
+  .step-icon.untouched {
+    color: #9e9e9e;
+  }
+
+  .step-icon.active-icon {
+    color: #0d6efd;
+  }
+
+  .step-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .step-title-wrapper {
+    /* flex: 1; */
+    min-width: 0;
+  }
+
+  .step-title {
+    /* Font size maintained as requested */
+    font-size: 14px;
+    font-weight: 500;
+    color: #222;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .progress-step.active .step-title {
+    color: #0d6efd;
+    font-weight: 700;
+  }
+
+  .step-subtitle {
+    font-size: 12px;
+    color: #777;
+    /* Reduced top margin for tighter text */
+    margin-top: 0px;
+  }
+
+  .progress-step.active .step-subtitle {
+    color: #0d6efd;
+  }
+
+  /* Subforms */
+  .subforms-list {
+    list-style: none;
+    /* Reduced top/bottom margin */
+    margin: 4px 0 4px 0;
+    padding: 0;
+    position: relative;
+  }
+
+  .subform-item {
+    /* Reduced vertical padding */
+    padding: 3px 0 3px 36px;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    /* Tighter gap */
+    gap: 6px;
+    transition: all 0.2s ease;
+  }
+
+  .subform-item:hover {
+    background: rgba(13, 110, 253, 0.05);
+    border-radius: 4px;
+    margin-left: -4px;
+    /* Adjusted padding-left to match new list item padding */
+    padding-left: 40px;
+  }
+
+  /* Horizontal connector from main line to subform */
+  .subform-item::before {
+    display: none;
+  }
+
+  .subform-item.active::before {
+    background: #0d6efd;
+  }
+
+  .subform-indicator {
+    /* Reduced size for a more subtle look and to save space */
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .subform-indicator.completed {
+    background: #28a745;
+  }
+
+  .subform-indicator.pending {
+    background: #ffc107;
+  }
+
+  .subform-indicator.untouched {
+    background: #dee2e6;
+  }
+
+  .subform-item.active .subform-indicator {
+    /* Adjusted active size to be slightly larger than the new base size */
+    width: 8px;
+    height: 8px;
+    border: 2px solid #0d6efd;
+    background: #fff;
+  }
+
+  .subform-title {
+    /* Slightly smaller font for better vertical elegance */
+    font-size: 12.5px;
+    color: #555;
+    font-weight: 500;
+  }
+
+  .subform-item.active .subform-title {
+    color: #0d6efd;
+    font-weight: 600;
+  }
+
+  .optional-text {
+    font-size: 11px;
+    color: #ffffff;
+    background: #F44336;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: auto;
+  }
+
+  .subform-item.active .optional-text {
+    background: #b3d4ff;
+    color: #0d6efd;
+  }
+
+  @media (max-width: 991px) {
+    .portal-sidebar {
+      width: 100%;
+      height: auto;
+      border-right: none;
+      border-bottom: 1px solid #e5e5e5;
+    }
+  }
+
+  /* --------------------
+   General Layout
+-------------------- */
+  .candidate-portal {
+    /* font-family: "Segoe UI", Arial, sans-serif; */
+    color: #333;
+    background: #fff;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    /* min-height: 100vh; */
+  }
+
+
+
+
+  .progress-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    position: relative;
+  }
+
+  .progress-step-icon {
+    position: relative;
+    z-index: 2;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Vertical line */
+
+
+  /* Step Text */
+  .step-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .step-title {
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 2px;
+    color: #333;
+  }
+
+  .progress-step.active .step-title {
+    font-weight: 700;
+    color: #0d6efd;
+  }
+
+  .step-subtitle {
+    font-size: 12px;
+    color: #777;
+  }
+
+  /* Badge */
+  .step-badge {
+    background: #e5e5e5;
+    border-radius: 10px;
+    font-size: 11px;
+    padding: 2px 8px;
+    margin-top: 4px;
+    align-self: flex-start;
+  }
+
+
+
+  /* --------------------
+   Right Content
+-------------------- */
+  .portal-content {
+    flex: 1;
+    padding: 0px;
+  }
+
+
+
+  /* File Upload */
+  .file-upload-section {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 24px;
+  }
+
+  .file-upload-label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .file-upload-status {
+    font-size: 13px;
+    margin-top: 6px;
+  }
+
+  .file-upload-status.unverified {
+    color: #dc3545;
+  }
+
+  .file-upload-status.verified {
+    color: #28a745;
+  }
+
+  /* Action Bar */
+  .action-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    /* margin-top: 24px; */
+  }
+
+  /* --------------------
+   Responsive Layout
+-------------------- */
+  @media (max-width: 991px) {
+    .candidate-portal {
+      flex-direction: column;
+    }
+
+    .portal-sidebar {
+      width: 100%;
+      border-right: none;
+      border-bottom: 1px solid #e5e5e5;
+      min-height: auto;
+      padding: 12px 8px;
+      background: #fff;
+      overflow-x: auto;
+    }
+
+    .progress-steps {
+      flex-direction: row;
+      gap: 24px;
+      width: max-content;
+    }
+
+    .progress-step {
+      flex-direction: row;
+      align-items: center;
+      text-align: center;
+    }
+
+    .progress-step::after {
+      display: none;
+      /* hide vertical line on mobile */
+    }
+
+    .step-content {
+      margin-top: 6px;
+    }
+
+    .step-title {
+      font-size: 13px;
+    }
+
+    .step-subtitle {
+      font-size: 11px;
+    }
+
+    .step-badge {
+      font-size: 10px;
+      padding: 1px 6px;
+    }
+
+
+    .portal-capsule-tab {
+      white-space: nowrap;
+      font-size: 13px;
+      padding: 6px 14px;
+    }
+
+    .action-bar {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .action-bar .btn {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .step-title {
+      font-size: 12px;
+    }
+
+    .step-subtitle {
+      font-size: 10px;
+    }
+
+    .portal-capsule-tab {
+      font-size: 12px;
+      padding: 5px 12px;
+    }
+  }
+
+  /* ===========================
+   CANDIDATE PORTAL STYLES
+   =========================== */
+  /* --- General Navbar Styles (Kept from previous response) --- */
+  .mode-header {
+    background: #fff;
+    border-bottom: 1px solid #e9ecef;
+    padding: 10px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .mode-title {
+    font-size: 16px;
+    font-family: SamsungSharpSans-bold, sans-serif;
+    color: #222;
+    margin: 0;
+  }
+
+  .mode-subtitle {
+    font-size: 13px;
+    color: #6c757d;
+    margin-top: 4px;
+  }
+
+  .mode-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .mode-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .mode-indicator-view {
+    background: #e7f3ff;
+    color: #0d6efd;
+    border: 1px solid #b6d7f7;
+  }
+
+  .mode-indicator-edit {
+    background: #fff9ec;
+    color: #b78600;
+    border: 1px solid #ffe58f;
+  }
+
+  .mode-indicator-review {
+    background: #e6ffed;
+    color: #198754;
+    border: 1px solid #b7f7c8;
+  }
+
+  /* --- Custom Capsule Button Styles --- */
+
+  /* Base Capsule Tab Style for all mode-btns */
+  .mode-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    /* Adopted styles from .portal-capsule-tab */
+    white-space: nowrap;
+    font-size: 13px;
+    padding: 6px 14px;
+
+    border-radius: 9999px;
+    /* Pill/Capsule shape */
+    border: 1px solid #ced4da;
+    background: #fff;
+    color: #222;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .mode-btn:hover {
+    background: #f8f9fa;
+  }
+
+  /* Primary Action Button (Enable Edit / Switch to Review) */
+  .mode-btn-primary {
+    /* Using a filled style for a primary action button */
+    background: #0d6efd;
+    color: #fff;
+    border-color: #0d6efd;
+  }
+
+  .mode-btn-primary:hover {
+    background: #0b5ed7;
+    border-color: #0b5ed7;
+  }
+
+  /* Dark Action Button (Disable Edit) */
+  .mode-btn-dark {
+    background: #0f1724;
+    color: #fff;
+    border-color: #0f1724;
+  }
+
+  .mode-btn-dark:hover {
+    background: #1a2332;
+  }
+
+  /* Sidebar Toggle Button */
+  .sidebar-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border: none;
+    background: transparent;
+    color: #495057;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 6px;
+  }
+
+  .sidebar-toggle-btn:hover {
+    background: #f8f9fa;
+    color: #212529;
+  }
+
+  .sidebar-toggle-icon {
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar-toggle-icon.rotated {
+    transform: rotate(180deg);
+  }
+
+  @media (max-width: 768px) {
+    .mode-header {
+      padding: 8px 16px;
+    }
+
+    .mode-title {
+      font-size: 18px;
+    }
+
+    .mode-subtitle {
+      font-size: 12px;
+    }
+
+    .mode-controls {
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .mode-indicator {
+      font-size: 12px;
+      padding: 6px 12px;
+    }
+
+    .mode-btn {
+      font-size: 12px;
+      padding: 5px 12px;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .mode-header {
+      padding: 6px 12px;
+    }
+
+    .mode-title {
+      font-size: 16px;
+    }
+
+    .mode-subtitle {
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .mode-controls {
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .mode-indicator {
+      font-size: 11px;
+      padding: 5px 10px;
+    }
+
+    .mode-btn {
+      font-size: 11px;
+      padding: 4px 10px;
+    }
+  }
+
+  /* ===========================
+   SIDEBAR
+   =========================== */
+
+
+
+  /* SIDEBAR */
+  .progress-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .progress-step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 4px 10px 0;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .progress-step:not(:last-child)::after {
+    display: none;
+    background: #e0e0e0;
+  }
+
+  /* .progress-step.pending:not(:last-child)::after,
+  .progress-step.completed:not(:last-child)::after,
+  .progress-step.active:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 30px;
+    left: 12px;
+    width: 2px;
+    height: calc(100% - 18px);
+    background: #0d6efd;
+  } */
+
+  .icon-wrapper {
+    width: 28px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .step-icon {
+    font-size: 18px;
+  }
+
+  /* Icon colors */
+  .step-icon.completed {
+    color: #28a745;
+  }
+
+  .step-icon.pending {
+    color: #d39e00;
+
+  }
+
+  .step-icon.untouched {
+    color: #9e9e9e;
+  }
+
+  .step-icon.active-icon {
+    color: #0d6efd;
+  }
+
+  /* Text */
+  .step-text {
+    flex: 1;
+  }
+
+  .step-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #222;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .step-subtitle {
+    font-size: 12px;
+    color: #777;
+    margin-top: 4px;
+  }
+
+  .progress-step.active .step-title {
+    color: #0d6efd;
+    font-weight: 700;
+  }
+
+  .progress-step.active .step-subtitle {
+    color: #0d6efd;
+  }
+
+  /* Badge */
+  .step-badge {
+    background: #dc3545;
+    color: #fff;
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 12px;
+    font-weight: 600;
+    min-width: 12px;
+    text-align: center;
+  }
+
+
+  /* CAPSULE TABS */
+  .portal-capsule-tabs {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-start;
+    padding: 16px 24px;
+    background: #fff;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .portal-capsule-tab {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid #000;
+    background: transparent;
+    color: #000;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+  }
+
+  .portal-capsule-tab.active {
+    background: #000;
+    color: #fff;
+  }
+
+  /* APPLICATION FORM */
+  .application-form {
+    flex: 1;
+    padding: 20px;
+    background: #fff;
+    border-radius: 6px;
+  }
+
+  .form-section-title {
+    font-size: 16px !important;
+    font-weight: 600;
+    /* margin: 16px 0 8px; */
+  }
+
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+  }
+
+  .form-row label {
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .form-row input,
+  .form-row select {
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+
+  .submit-btn {
+    background: #0d6efd;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .submit-btn:hover {
+    background: #0b5ed7;
+  }
+
+
+
+  /* Inner page */
+  .employee-docs {
+    padding: 0px 20px 0px;
+    background: #fff;
+    height: 100%;
+    overflow: auto;
+  }
+
+  /* Top header (name/email/phone + counters) */
+  .employee-docs__header {
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
+    padding: 16px 18px;
+    background: #fafafa;
+    margin-bottom: 10px;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .employee-docs__person .fw-semibold {
+    font-size: 16px;
+  }
+
+  .employee-docs__stats .stat .label {
+    color: #6c757d;
+  }
+
+  /* Centered tab pills (segment) */
+  .employee-docs__tabs {
+    margin: 10px 0 14px;
+    gap: 8px;
+  }
+
+  .employee-docs__tabs .seg-tab {
+    min-width: 220px;
+    border: 1px solid #ced4da;
+    background: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .employee-docs__tabs .seg-tab.active {
+    background: #0d6efd;
+    color: #fff;
+    border-color: #0d6efd;
+  }
+
+  .doc-name {
+    span {
+      font-size: 12px;
+    }
+
+    small {
+      font-size: 10px;
+    }
+  }
+
+
+  /* styles.css - unique wrapper classes */
+  /* .app-form-hrms {
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial;
+    color: #333;
+  } */
+
+  /* Tab pills */
+  .app-form-hrms .tab-pill {
+    background: #0f1724;
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 22px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.06);
+  }
+
+  .app-form-hrms .tab-pill-outline {
+    border-radius: 22px;
+    padding: 8px 14px;
+    background: #f3f3f3;
+    color: #222;
+    font-size: 0.9rem;
+  }
+
+  /* Left steps */
+  .app-form-hrms .steps {
+    padding-left: 18px;
+    border-right: 1px solid #eee;
+  }
+
+  .app-form-hrms .step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 0;
+    opacity: 0.85;
+  }
+
+  .app-form-hrms .step .circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f0f0;
+    color: #777;
+    font-weight: 700;
+  }
+
+  .app-form-hrms .step.active .circle {
+    background: #0f1724;
+    color: #fff;
+  }
+
+  .app-form-hrms .step .label {
+    font-size: 0.85rem;
+    color: #555;
+  }
+
+  /* Document box */
+  .app-form-hrms .doc-box {
+    border: 1px solid #e6e6e6;
+    border-radius: 6px;
+    background: #fff;
+  }
+
+  .app-form-hrms .doc-icon {
+    font-size: 1.5rem;
+  }
+
+  .app-form-hrms .doc-verified {
+    border-color: #cbe7d0;
+    background: #f6fffa;
+  }
+
+  .app-form-hrms .doc-unverified {
+    border-color: #f3c6c6;
+    background: #fff8f8;
+  }
+
+  .app-form-hrms .doc-pending {
+    border-color: #f5f0c6;
+    background: #fffeef;
+  }
+
+  /* filename style */
+  .app-form-hrms .filename {
+    font-weight: 600;
+  }
+
+  .app-form-hrms .doc-meta .small {
+    font-size: 0.78rem;
+  }
+
+  /* rejected message alert override small */
+  .app-form-hrms .alert-danger {
+    background: #fdf2f2;
+    color: #9a1b1b;
+    border: 1px solid #f5c2c2;
+  }
+
+  /* responsiveness - keep fields tidy */
+  @media (max-width: 767px) {
+    .app-form-hrms .card {
+      padding: 15px;
+    }
+
+    .app-form-hrms .steps {
+      display: none;
+    }
+  }
+
+  .proof-identity {
+    margin: 0px 0px 20px 0px;
+    position: relative;
+    background: #fff !important;
+    z-index: 9;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 1px;
+      border-bottom: 1px dashed #ddd;
+      top: 50%;
+      left: 0;
+      position: absolute;
+      z-index: -1;
+    }
+
+    h6 {
+      margin: 0;
+      position: relative;
+      display: inline;
+      padding-right: 20px;
+      background: #fff !important;
+      left: 0;
+      z-index: 9;
+    }
+  }
+
+
+
+  /* container */
+  .application-wrapper {
+    background: #ffffff;
+    border-radius: 8px;
+    font-family: SamsungOne;
+    color: #222;
+  }
+
+  /* each document card */
+  /* .doc-card {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  } */
+
+
+  /* header */
+  .doc-header {
+    width: 100%;
+  }
+
+  .doc-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+
+  .status-verified {
+    color: var(--success);
+    /* background: var(--success); */
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .status-unverified {
+    color: var(--danger);
+    /* background: var(--danger); */
+
+  }
+
+  .status-pending {
+    color: var(--warning);
+    /* background: var(--warning); */
+
+  }
+
+  .status-none {
+    color: #444;
+    background: #f3f4f6;
+
+  }
+
+  /* Verified box */
+  .verified-row .verified-box {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid rgba(25, 135, 84, 0.15);
+    background: var(--bg-verified);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .attach-icon {
+    font-size: 1.25rem;
+    color: #0b5d3b;
+  }
+
+  .file-meta .file-name {
+    font-weight: 700;
+  }
+
+  .file-meta .file-time {
+    margin-top: 2px;
+  }
+
+  /* file box (choose file) common */
+  .file-row .file-box {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+  }
+
+  /* unverified red style for file-box */
+  .file-row .file-box.file-invalid {
+    border-color: rgba(220, 53, 69, 0.9);
+    background: var(--bg-unverified);
+  }
+
+  /* pending style */
+  .file-row .file-box.file-pending {
+    border-color: rgba(255, 176, 32, 0.9);
+    background: var(--bg-pending);
+  }
+
+  /* left portion within file box */
+  .file-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .file-placeholder-icon {
+    font-size: 1.25rem;
+    color: var(--muted);
+  }
+
+  /* file name text */
+  .file-name {
+    font-weight: 600;
+  }
+
+  /* choose button - styled to match design */
+  .choose-btn {
+    background: #fff;
+    border: 1px solid #ced4da;
+    color: #222;
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+
+  .choose-btn i {
+    font-size: 0.95rem;
+  }
+
+  /* small rejected row with exclamation icon and message */
+  .rejected-row {
+    gap: 8px;
+    display: flex;
+    align-items: center;
+  }
+
+  .rejected-icon i {
+    color: var(--danger);
+    font-size: 1rem;
+  }
+
+  .rejected-text {
+    font-weight: 600;
+    color: var(--danger);
+    font-size: 13px;
+  }
+
+  .rejected-sep {
+    color: #adb5bd;
+  }
+
+  .rejected-time {
+    /* color: #6c757d; */
+    color: var(--danger) !important;
+    font-size: 11px;
+  }
+
+  /* verified pill on right */
+  .verified-pill {
+    color: var(--success);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* smaller responsive tweaks */
+  @media (max-width: 575px) {
+    .status-badge {
+      font-size: 0.8rem;
+      padding: 5px 8px;
+    }
+
+    .file-name {
+      font-size: 0.9rem;
+    }
+
+
+  }
+
+  /* --------------------
+   General Form Container
+-------------------- */
+  .edu-form-container {
+    padding: 20px;
+    /* Removing extra padding here, let portal-content handle it */
+  }
+
+  /* Add Education Button (Top Right) */
+  .edu-add-btn {
+    background: #000000 !important;
+    border-color: #000000 !important;
+    color: #fff !important;
+    font-size: 14px;
+    padding: 0.5rem 1rem !important;
+    font-weight: 500;
+  }
+
+  /* --------------------
+ Blank State
+-------------------- */
+  .edu-blank-state {
+    border: 2px dashed #e0e0e0;
+    border-radius: 8px;
+    background-color: #fcfcfc;
+    padding: 60px 40px;
+    /* Increased vertical padding */
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+
+  .edu-placeholder-icon {
+    /* Adjusting icon container to match the image's center icon look */
+    display: inline-block;
+    padding: 15px;
+    border-radius: 50%;
+    background: #e9ecef;
+    /* Light gray background for icon area */
+  }
+
+  .cursor-pointer {
+    cursor: pointer;
+  }
+
+  .edu-placeholder-icon .pi-inbox {
+    color: #888;
+    /* Darker gray for the icon itself */
+    font-size: 3rem;
+  }
+
+  .edu-add-btn-large {
+    background: #000000 !important;
+    border-color: #000000 !important;
+    color: #fff !important;
+    padding: 10px 20px !important;
+    font-weight: 600;
+    min-width: 150px;
+  }
+
+  /* --------------------
+ Education Entry List
+-------------------- */
+  .edu-entry-card {
+    border: 1px solid #D5D5D5 !important;
+    box-shadow: none !important;
+    padding: 0px !important;
+    /* margin-bottom: 20px !important; */
+    border-radius: 6px;
+    background-color: #F5F5F5;
+
+    .p-card-content {
+      padding: 0;
+    }
+  }
+
+  .edu-entry-header {
+    flex-grow: 1;
+  }
+
+  .edu-degree {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  .edu-college {
+    font-size: 13px;
+    color: #6c757d;
+    margin-top: 2px;
+  }
+
+  /* Action Buttons (Edit/Delete) */
+  .edu-action-buttons {
+    display: flex;
+    gap: 8px;
+    /* Center aligning action buttons vertically */
+    align-self: flex-start;
+
+    .p-button-rounded {
+      width: 40px !important;
+      height: 40px !important;
+      background-color: #E6E6E6 !important;
+      padding: 5px !important;
+      border: none !important;
+      margin-left: 5px !important;
+      margin-right: 5px !important;
+      cursor: pointer !important;
+      transition: all 0.2s ease-in-out !important;
+
+    }
+  }
+
+  .edu-edit-btn,
+  .edu-delete-btn {
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  .edu-edit-btn .pi,
+  .edu-edit-btn svg {
+    color: #000000;
+    /* Blue color for edit icon */
+  }
+
+  .edu-delete-btn .pi,
+  .edu-delete-btn svg {
+    color: #dc3545;
+    /* Red color for delete icon */
+  }
+
+  /* --------------------
+ Details Grid (Pixel Perfect Layout)
+-------------------- */
+  .edu-details-grid {
+    /* Define a 3-column layout with flexible width and a small gap */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px 30px;
+    /* margin-top: 15px; */
+    /* padding-top: 15px; */
+    border-top: 1px solid #f0f0f0;
+  }
+
+  .edu-detail-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .edu-label {
+    font-size: 11px;
+    /* Smaller label font size */
+    color: #999;
+    font-weight: 500;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+  }
+
+  .edu-value {
+    font-size: 14px;
+    color: #333;
+    font-weight: 600;
+    /* Bolder value to match image */
+  }
+
+  /* Document Link & Status Alignment (Bottom right of the grid) */
+  .edu-doc-status-wrapper {
+    /* This cell should span to hold the status below the document link */
+    grid-column: 3 / 4;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    align-items: center;
+    /* Pushes status to the bottom */
+  }
+
+  .verified-wrapper {
+    padding: 10px;
+    border: 1px solid #d1e7dd !important;
+    background-color: #f8faf9 !important;
+    border-radius: 6px !important;
+    width: 100%;
+
+  }
+
+  .pending-wrapper {
+    padding: 10px;
+    border: 1px solid #E0E9F5 !important;
+    border-radius: 6px !important;
+    width: 100%;
+
+    .edu-document-link {
+      color: #0d6efd;
+    }
+  }
+
+  .edu-document-item {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 5px;
+    /* Space between link and status */
+  }
+
+  .edu-document-item i {
+    color: #000000;
+    font-size: 16px;
+  }
+
+  .edu-document-link {
+    font-size: 13px;
+    color: #000000;
+    text-decoration: none;
+    margin-left: 5px;
+    font-weight: 500;
+  }
+
+  /* Status Badges */
+  .edu-status {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    /* Pill shape */
+    width: fit-content;
+    font-weight: 600;
+  }
+
+  .edu-status-verified {
+    background-color: #e6f7ed;
+    /* Light green background */
+    color: #1a7f37;
+    /* Dark green text */
+    border: 1px solid #b7e1c1;
+  }
+
+  .edu-status-pending {
+    background-color: #fffbe6;
+    /* Light yellow/orange background */
+    color: #b78600;
+    /* Dark yellow/orange text */
+    border: 1px solid #ffe58f;
+  }
+
+  /* --------------------
+ Modal Styles (Cleanup/Refinement)
+-------------------- */
+  .edu-modal .p-dialog-header {
+    font-weight: 600;
+    font-size: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .edu-modal .p-dialog-content {
+    padding: 1.5rem 1.5rem 0 1.5rem !important;
+  }
+
+  .edu-modal .p-dialog-footer {
+    padding: 1rem 1.5rem 1.5rem 1.5rem !important;
+    border-top: none;
+  }
+
+  .edu-modal .p-field label {
+    font-weight: 500;
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 5px;
+  }
+
+  /* --------------------
+ Declaration Footer
+-------------------- */
+  .edu-declaration-footer {
+    /* background: #f8f9fa; */
+    border-radius: 4px;
+    font-size: 12px;
+    color: #555;
+    padding: 15px;
+    margin: 24px 0px;
+
+    .p-field-checkbox {
+      display: flex;
+    }
+  }
+
+  .edu-declaration-footer .p-checkbox-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+  }
+
+
+  /* --------------------
+ Responsive Adjustments for Grid
+-------------------- */
+  @media (max-width: 1200px) {
+
+    /* Switch to 2 columns on medium screens */
+    .edu-details-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .edu-doc-status-wrapper {
+      /* Move to the third implied column (second row, second block) */
+      grid-column: 2 / 3;
+    }
+  }
+
+  @media (max-width: 768px) {
+
+    /* Switch to 1 column on small screens */
+    .edu-details-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .edu-doc-status-wrapper {
+      grid-column: 1 / 2;
+    }
+
+    .edu-entry-card {
+      padding: 10px 15px !important;
+    }
+
+    .edu-degree {
+      font-size: 15px;
+    }
+
+    .edu-college {
+      font-size: 12px;
+    }
+  }
+
+  .stat {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50px;
+    margin-right: 5px;
+
+    .pi {
+      font-size: 22px;
+    }
+  }
+
+
+  .small.text-muted {
+    font-size: 11px;
+  }
+
+  .form-label.fw-semibold {
+    font-size: 13px !important;
+  }
+
+  .p-inputtext {
+    font-size: 13px !important;
+  }
+
+  .p-dropdown {
+    font-size: 13px !important;
+  }
+
+  .p-calendar .p-inputtext {
+    font-size: 13px !important;
+  }
+
+  .p-textarea {
+    font-size: 13px !important;
+  }
+
+  .p-button {
+    font-size: 13px !important;
+  }
+
+  .p-fileupload-buttonbar {
+    font-size: 13px !important;
+  }
+
+  .p-fileupload-row {
+    font-size: 13px !important;
+  }
+
+  .p-chip {
+    font-size: 13px !important;
+  }
+
+  .p-selectbutton .p-button {
+    font-size: 13px !important;
+  }
+
+  .p-multiselect .p-multiselect-label {
+    font-size: 13px !important;
+  }
+
+  .p-multiselect-panel .p-multiselect-item {
+    font-size: 13px !important;
+  }
+
+  .p-radiobutton .p-radiobutton-box {
+    font-size: 13px !important;
+  }
+
+  .p-checkbox .p-checkbox-box {
+    font-size: 13px !important;
+  }
+
+  .p-togglebutton .p-button {
+    font-size: 13px !important;
+  }
+
+  .p-slider-handle {
+    font-size: 13px !important;
+  }
+
+  .p-spinner .p-inputtext {
+    font-size: 13px !important;
+  }
+
+
+
+}
+
+.p-datepicker-trigger {
+  &.p-button {
+    border-top-left-radius: 0px !important;
+    border-bottom-left-radius: 0px !important;
+    border-top-right-radius: 4px !important;
+    border-bottom-right-radius: 4px !important;
+  }
+
+  &.p-button-icon-only {
+    width: 2.357rem;
+    padding: 0.2rem 0;
+  }
+}
+
+/* --- Custom Classes for FormWrapper & ActionButtons --- */
+
+/* Error Box for FormWrapper.js */
+.candidate-docs .form-error-box {
+  padding: 1rem;
+  background: #fff;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+  border-radius: 0.25rem;
+  border: 2px solid var(--danger);
+  /* using --danger variable */
+  margin: 20px 0;
+  /* Add some margin for visibility */
+}
+
+
+/* Action Buttons (Fill/Update Mode) */
+.candidate-docs .action-bar-container {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  /* This component is likely rendered inside the main form area, 
+     so we only add margin-top here. */
+}
+
+/* Review Mode Panel */
+.candidate-docs .review-actions-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+}
+
+.candidate-docs .review-panel-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #495057;
+}
+
+.candidate-docs .review-panel-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* --- Custom Classes for Section.js Navigation --- */
+
+.candidate-docs .section-navigation-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e9ecef;
+}
+
+.candidate-docs .section-nav-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  transition: all 0.15s ease-in-out;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.candidate-docs .section-progress-text {
+  font-size: 0.875rem;
+  color: var(--muted);
+  align-self: center;
+}
+
+/* Specific Button Colors */
+.candidate-docs .btn-nav-prev {
+  background-color: #6c757d;
+  /* Standard gray for previous */
+  color: #fff;
+}
+
+.candidate-docs .btn-nav-prev:hover {
+  background-color: #5a6268;
+}
+
+.candidate-docs .btn-nav-next {
+  background-color: #0d6efd;
+  /* Standard blue */
+  color: #fff;
+}
+
+.candidate-docs .btn-nav-next:hover {
+  background-color: #0b5ed7;
+}
+
+/* Disabled State */
+.candidate-docs .btn-nav-disabled {
+  background-color: #e9ecef !important;
+  color: #adb5bd !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+}
+
+.section-card {
+  border: 1px solid #dee2e6;
+  background-color: #fff;
+  transition: all 0.2s ease;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.section-card.active {
+  border-color: #0d6efd;
+  background-color: #f8faff;
+  box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.1);
+}
+
+.section-header {
+  margin-bottom: 0.75rem;
+}
+
+.subform-card {
+  border: none;
+  padding: 0;
+  transition: all 0.2s ease;
+  margin-bottom: 0.75rem;
+}
+
+.subform-card.active {
+  border-color: #0d6efd;
+  background-color: #f8f9fa;
+}
+
+/* Navbar and sidebar adjustments */
+.navbar-custom {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  padding: 0.5rem 1rem;
+}
+
+.sidebar-panel {
+  background-color: #fff;
+  border-right: 1px solid #dee2e6;
+  transition: all 0.3s ease;
+  overflow-y: auto;
+}
+
+.sidebar-panel.open {
+  width: 320px;
+  min-width: 320px;
+}
+
+.sidebar-panel.closed {
+  width: 0;
+  min-width: 0;
+}
+
+.sidebar-overlay {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Form styling */
+.form-wrapper {
+  border: 1px solid #e9ecef;
+  border-radius: 0.375rem;
+  padding: 1rem 1.25rem;
+  background-color: #fff;
+  /* Base background for editable mode */
+  transition: all 0.2s ease;
+  margin: 10px;
+}
+
+.form-wrapper-readonly {
+  background: #fafafa;
+  /* to indicate read-only */
+  border-color: #e0e6ed;
+}
+
+.form-wrapper.active {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.1);
+}
+
+/* Status-based background colors */
+.form-wrapper-verified {
+  background: #e9f7ef !important;
+  /* pale green background for verified */
+  border-color: rgba(25, 135, 84, 0.3);
+}
+
+.form-wrapper-rejected {
+  background: #fff6f6 !important;
+  /* pale red/pink background for rejected */
+  border-color: rgba(220, 53, 69, 0.3);
+}
+
+
+
+.file-viewer-modal {
+  z-index: 1055;
+}
+
+/* Append to candidate-portal.css */
+
+/* -------------------------------------------
+   Longscroll Mode: Collapsible Sections/Accordion
+------------------------------------------- */
+
+/* Accordion container for sections */
+#sectionsAccordion {
+  margin-bottom: 1rem;
+}
+
+/* Section accordion item - matches Bootstrap accordion style */
+.section-accordion {
+  margin-bottom: 0.5rem;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+/* Accordion header styling */
+.section-accordion .accordion-header {
+  margin-bottom: 0;
+}
+
+.section-accordion .accordion-button {
+  background-color: #f8f9fa;
+  color: #212529;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 1rem 1.25rem;
+  border: none;
+  width: 100%;
+  text-align: left;
+  transition: background-color 0.15s ease-in-out;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.section-accordion .accordion-button:not(.collapsed) {
+  background-color: #e7f1ff;
+  color: #0d6efd;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.125);
+}
+
+.section-accordion .accordion-button:hover {
+  background-color: #e9ecef;
+  cursor: pointer;
+}
+
+.section-accordion .accordion-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Accordion button arrow icon */
+.section-accordion .accordion-button::after {
+  content: "";
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: auto;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23212529'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-size: 1.25rem;
+  transition: transform 0.2s ease-in-out;
+}
+
+.section-accordion .accordion-button:not(.collapsed)::after {
+  transform: rotate(-180deg);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%230d6efd'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+}
+
+/* Accordion collapse animation */
+.section-accordion .accordion-collapse {
+  transition: height 0.35s ease;
+}
+
+.section-accordion .accordion-collapse:not(.show) {
+  display: none;
+}
+
+/* Accordion body content */
+.section-accordion .accordion-body {
+  padding: .8rem;
+  background-color: #fff;
+}
+
+/* Main wrapper for each section in longscroll mode */
+.section-accordion-item {
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  /* Matches rounded-lg */
+  overflow: hidden;
+  /* Important for containing borders/shadows and the collapse animation */
+  background-color: #fff;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  /* Matches shadow-sm */
+}
+
+/* Header/Tab style for the clickable area */
+.section-accordion-header {
+  background-color: #f8f9fa;
+  /* Light background for the header */
+  /* Remove border-bottom by default, only add it when open for a cleaner look */
+  /* border-bottom: 1px solid var(--border); */
+  transition: background-color 0.2s ease;
+}
+
+/* Add border only if it's the open state for separation from content */
+.section-accordion-item:has(.section-accordion-collapse.open) .section-accordion-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.section-accordion-header:hover {
+  background-color: #f1f1f1;
+}
+
+/* Ensure no extra margins on title/description inside the header */
+.section-accordion-header h2,
+.section-accordion-header p {
+  margin: 0;
+}
+
+/* Icon for the collapse state */
+.section-accordion-header .collapse-icon {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease;
+  color: #6c757d;
+  /* Muted color */
+}
+
+/* Wrapper for the content that will be collapsed/expanded */
+.section-accordion-collapse {
+  /* Key properties for the CSS collapse transition */
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease-out;
+}
+
+/* State when the section is open */
+.section-accordion-collapse.open {
+  /* A large-enough value to ensure content is fully visible. */
+  max-height: 5000px;
+  transition: max-height 0.5s ease-in;
+}
+
+/* Inner padding for the content area */
+.section-accordion-body {
+  padding: 1rem 1.5rem;
+  /* Matches a typical card body: 1rem top/bottom, 1.5rem left/right */
+}
+
+.section-navigation {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 1rem;
+  margin-top: 1.5rem;
+  border-top: none;
+  /*1px solid #dee2e6;*/
+}
+
+.section-nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* spacing between buttons */
+}
+
+/* Previous Section button */
+.prev-section-btn {
+  background-color: #fff !important;
+  color: #333 !important;
+  border: 1px solid #ccc !important;
+  font-family: SamsungSharpSans-bold, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.prev-section-btn:hover {
+  background-color: #f8f9fa !important;
+}
+
+/* Next Section button */
+.next-section-btn {
+  background-color: #000 !important;
+  color: #fafcff !important;
+  font-family: SamsungSharpSans-bold, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 6px;
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.2s ease;
+}
+
+.next-section-btn:hover {
+  background-color: #222 !important;
+}
+
+/* Disabled state */
+.prev-section-btn:disabled,
+.next-section-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===========================
+   MOBILE RESPONSIVE STYLES
+   =========================== */
+
+/* Tablet and below (768px) */
+@media (max-width: 768px) {
+
+  /* Sidebar adjustments */
+  .sidebar-panel {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    z-index: 1050;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Main content adjustments */
+  .compact-layout {
+    flex-direction: column !important;
+  }
+
+  /* Form wrapper adjustments */
+  .form-wrapper {
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .form-wrapper .form-section-title {
+    font-size: 0.95rem;
+  }
+
+  /* Section card adjustments */
+  .section-card {
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  /* Subform card adjustments */
+  .subform-card {
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+
+
+  /* Section navigation for mobile */
+  .section-navigation {
+    padding: 0.75rem 0;
+    margin-top: 1rem;
+  }
+
+  .section-nav-buttons {
+    width: 100%;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .prev-section-btn,
+  .next-section-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Action buttons mobile layout */
+  .action-bar-container {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .action-bar-container .btn {
+    width: 100%;
+  }
+
+  /* Review panel mobile */
+  .review-actions-panel {
+    padding: 0.75rem;
+  }
+
+  .review-panel-buttons {
+    flex-direction: column;
+  }
+
+  .review-panel-buttons .btn {
+    width: 100%;
+  }
+
+  /* File upload adjustments */
+  .file-upload-field {
+    margin-bottom: 1rem;
+  }
+
+  .existing-files {
+    padding: 0.75rem;
+  }
+
+  .existing-files .btn-group {
+    flex-wrap: wrap;
+  }
+
+  /* Employee docs header mobile */
+  .employee-docs__header {
+    padding: 12px;
+  }
+
+  .employee-docs__person .fw-semibold {
+    font-size: 14px;
+  }
+
+  .employee-docs__stats {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Education details grid mobile */
+  .edu-details-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .edu-entry-card {
+    padding: 12px !important;
+  }
+
+  .edu-action-buttons {
+    flex-wrap: wrap;
+  }
+}
+
+/* Mobile phones (576px and below) */
+@media (max-width: 576px) {
+
+  /* Further reduce padding and font sizes */
+  .form-wrapper {
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.25rem;
+  }
+
+  .form-wrapper .form-section-title {
+    font-size: 0.9rem;
+  }
+
+  .section-card {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .subform-card {
+    padding: 0.5rem;
+  }
+
+  /* Compact form controls for small screens */
+  .compact-form .form-control {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .compact-form .btn {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .compact-form label {
+    font-size: 0.8125rem;
+  }
+
+  /* Section navigation buttons */
+  .prev-section-btn,
+  .next-section-btn {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+
+  /* File upload mobile */
+  .file-upload-field .existing-files {
+    padding: 0.5rem;
+  }
+
+  .file-upload-field .btn-group-sm .btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  /* Upload info text */
+  .upload-info {
+    font-size: 0.75rem;
+  }
+
+  /* Document cards mobile */
+  .doc-card {
+    padding: 0.5rem;
+  }
+
+  .doc-title {
+    font-size: 0.875rem;
+  }
+
+  .status-badge {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+  }
+
+  /* Education cards mobile */
+  .edu-degree {
+    font-size: 14px;
+  }
+
+  .edu-college {
+    font-size: 11px;
+  }
+
+  .edu-label {
+    font-size: 10px;
+  }
+
+  .edu-value {
+    font-size: 12px;
+  }
+
+  /* Modal adjustments for mobile */
+  .edu-modal .p-dialog-content {
+    padding: 1rem !important;
+  }
+
+  .edu-modal .p-dialog-footer {
+    padding: 0.75rem 1rem !important;
+  }
+
+  /* Employee docs mobile */
+  .employee-docs {
+    padding: 0 12px;
+  }
+
+  .employee-docs__header {
+    padding: 10px;
+  }
+
+  .stat {
+    width: 32px;
+    height: 32px;
+  }
+
+  .stat .pi {
+    font-size: 18px;
+  }
+}
+
+/* Landscape mobile orientation */
+@media (max-width: 896px) and (orientation: landscape) {
+  .sidebar-panel {
+    width: 280px !important;
+    min-width: 280px !important;
+  }
+
+  .form-wrapper {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .section-card {
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+/* Touch-friendly adjustments for all mobile devices */
+ /* @media (hover: none) and (pointer: coarse) {
+
+  .btn,
+  .p-button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .form-control,
+  .p-inputtext {
+    min-height: 44px;
+  }
+
+  .form-check-input {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .btn-group .btn {
+    margin: 2px;
+  }
+}  */

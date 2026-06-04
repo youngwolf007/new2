@@ -1,0 +1,109 @@
+.assign-vendor-dialog {
+    .p-dialog-content {
+        padding: 20px !important;
+    }
+}
+
+.assign-vendor-content {
+    .form-group {
+        margin-bottom: 20px;
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .form-dropdown,
+        .form-textarea {
+            width: 100%;
+        }
+    }
+
+    .form-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+
+        .p-button {
+            min-width: 80px;
+        }
+
+        .p-button-primary {
+            background: black;
+            border: 1px solid black;
+            color: white;
+
+            &:hover {
+                background: #333;
+                border-color: #333;
+            }
+        }
+
+        .p-button-outlined {
+            background: transparent;
+            border: 1px solid #ccc;
+            color: #666;
+
+            &:hover {
+                background: #f5f5f5;
+                border-color: #999;
+            }
+        }
+    }
+}
+
+.success-dialog {
+    .p-dialog-content {
+        padding: 24px !important;
+    }
+}
+
+.success-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.success-icon-wrapper {
+    margin-bottom: 16px;
+}
+
+.success-icon {
+    font-size: 48px;
+    color: #10b981;
+}
+
+.success-title {
+    margin: 0 0 12px 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+}
+
+.success-message {
+    margin: 0 0 24px 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.success-ok-btn {
+    background: black;
+    border: 1px solid black;
+    color: white;
+    padding: 8px 32px;
+    border-radius: 4px;
+    font-size: 14px;
+    min-width: 80px;
+
+    &:hover {
+        background: #333;
+        border-color: #333;
+    }
+}

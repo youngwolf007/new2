@@ -1,0 +1,18 @@
+/* Hide scrollbars on the main PI form content while keeping scroll behavior */
+.main-content-scroll {
+  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;   /* IE/Edge */
+}
+
+.main-content-scroll::-webkit-scrollbar {
+  display: none;              /* Chrome/Safari */
+}
+
+/* Custom styles for Declaration component
+.declaration-text-box {
+  border-left: 4px solid #17a2b8;
+}
+
+.form-wrapper-readonly .declaration-text-box {
+  background-color: #f8f9fa;
+} */

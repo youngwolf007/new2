@@ -1,0 +1,43 @@
+
+.login-bg {
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+
+    h6 {
+        font-family: SamsungSharpSans-bold;
+        font-size: 20px;
+        -webkit-text-stroke: 2px #fafcff;
+        -webkit-text-fill-color: black;
+        paint-order: stroke fill;
+    }
+
+    h4 {
+        font-family: SamsungSharpSans-bold;
+        font-size: 38px;
+        -webkit-text-stroke: 2px #fafcff;
+        -webkit-text-fill-color: black;
+        paint-order: stroke fill;
+    }
+
+
+}
+
+.login-card {
+    h6 {
+        font-family: SamsungSharpSans-bold;
+        font-size: 16px;
+        text-align: center;
+    }
+
+    h4 {
+        font-family: SamsungSharpSans-bold;
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .afterOtp {
+        small {
+            font-size: 12px;
+        }
+    }
+}

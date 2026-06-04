@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="15" height="13" viewBox="0 0 15 13">
+  <defs>
+    <linearGradient id="linear-gradient" x2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_15064" data-name="Rectangle 15064" width="15" height="13" transform="translate(-0.456 0.252)" fill="url(#linear-gradient)"/>
+    </clipPath>
+  </defs>
+  <g id="Galaxy_AI_Star" transform="translate(0.456 -0.252)" clip-path="url(#clip-path)">
+    <g id="Group_11591" data-name="Group 11591" transform="translate(1.103 0.691)">
+      <path id="Path_8178" data-name="Path 8178" d="M10.032,10.989a.344.344,0,0,1,.643,0l1.045,2.7a.345.345,0,0,0,.155.179l2.235,1.165a.347.347,0,0,1,0,.605l-2.194,1.155a.345.345,0,0,0-.155.179l-1.085,2.708a.344.344,0,0,1-.643,0L8.976,16.969a.345.345,0,0,0-.155-.179L6.6,15.636a.347.347,0,0,1,0-.605l2.229-1.165a.345.345,0,0,0,.155-.179Z" transform="translate(-3.362 -9.512)" fill="url(#linear-gradient)"/>
+      <path id="Path_8181" data-name="Path 8181" d="M7.636,10.839a.116.116,0,0,1,.217,0l.352.909a.116.116,0,0,0,.052.06l.753.393a.117.117,0,0,1,0,.2l-.739.389a.116.116,0,0,0-.052.06l-.366.912a.116.116,0,0,1-.217,0l-.356-.912a.116.116,0,0,0-.052-.06L6.479,12.4a.117.117,0,0,1,0-.2l.751-.393a.116.116,0,0,0,.052-.06Z" transform="translate(-4.496 -10.764)" fill="url(#linear-gradient)"/>
+      <path id="Path_8182" data-name="Path 8182" d="M7.636,10.839a.116.116,0,0,1,.217,0l.352.909a.116.116,0,0,0,.052.06l.753.393a.117.117,0,0,1,0,.2l-.739.389a.116.116,0,0,0-.052.06l-.366.912a.116.116,0,0,1-.217,0l-.356-.912a.116.116,0,0,0-.052-.06L6.479,12.4a.117.117,0,0,1,0-.2l.751-.393a.116.116,0,0,0,.052-.06Z" transform="translate(2.073 -1.719)" fill="url(#linear-gradient)"/>
+      <path id="Subtraction_1" data-name="Subtraction 1" d="M2.94,6.82a.252.252,0,0,1-.24-.166L1.911,4.631A.259.259,0,0,0,1.795,4.5L.133,3.634a.259.259,0,0,1,0-.452L1.8,2.311a.259.259,0,0,0,.116-.134L2.7.162a.257.257,0,0,1,.48,0L3.5.984,3.08,1.2a.964.964,0,0,0,0,1.684L5.137,3.955,4.107,4.5a.258.258,0,0,0-.116.134L3.18,6.654a.252.252,0,0,1-.24.166Z" transform="translate(0 3.763)" fill="url(#linear-gradient)"/>
+    </g>
+  </g>
+</svg>

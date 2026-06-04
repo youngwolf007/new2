@@ -1,0 +1,251 @@
+.login-container {
+    height: 100vh;
+    background: #f5f6fa;
+
+    .p-inputotp {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .p-inputotp-input {
+        width: 48px;
+        height: 48px;
+        font-size: 24px !important;
+        appearance: none;
+        text-align: center;
+        transition: all 0.2s;
+        border-radius: 0;
+        border: 1px solid var(--surface-400);
+        background: transparent;
+        outline-offset: -2px;
+        outline-color: transparent;
+        transition: outline-color 0.3s;
+        color: var(--text-color);
+        border-top-left-radius: 12px;
+        border-bottom-left-radius: 12px;
+        border-top-right-radius: 12px;
+        border-bottom-right-radius: 12px;
+
+        &:focus {
+            outline: 2px solid var(--primary-color);
+        }
+    }
+
+
+
+    .login-box {
+        background: #fff;
+        border-radius: 10px;
+        width: 100%;
+        /* Mobile: 100% width */
+        max-width: 500px;
+        /* Desktop: max 500px width */
+
+        h5 {
+            font-family: SamsungSharpSans;
+            font-style: normal;
+            font-weight: 700;
+        }
+    }
+
+    /* Tablet: 60vw width */
+    @media screen and (min-width: 768px) and (max-width: 1023px) {
+        .login-box {
+            width: 60vw;
+            max-width: 500px;
+            background: transparent
+        }
+    }
+
+    /* Desktop: 500px width */
+    @media screen and (min-width: 1024px) {
+        .login-box {
+            width: 500px;
+            max-width: 500px;
+        }
+    }
+
+    /* Mobile-specific styles */
+    @media screen and (max-width: 767px) {
+        .login-box {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        /* Portrait mode for mobile */
+        @media (orientation: portrait) {
+            .login-box {
+                /* Mobile portrait specific adjustments */
+                padding: 1rem;
+            }
+        }
+
+        /* Landscape mode for mobile */
+        @media (orientation: landscape) {
+            .login-box {
+                /* Mobile landscape specific adjustments */
+                padding: 0.5rem;
+            }
+        }
+    }
+
+    /* Desktop-specific styles */
+    @media screen and (min-width: 1024px) {
+        .login-box {
+            width: 500px;
+            max-width: 500px;
+        }
+
+        /* Desktop portrait */
+        @media (orientation: portrait) {
+            .login-box {
+                /* Desktop portrait specific adjustments */
+            }
+        }
+
+        /* Desktop landscape */
+        @media (orientation: landscape) {
+            .login-box {
+                /* Desktop landscape specific adjustments */
+                width: 550px;
+                /* Slightly wider in landscape */
+            }
+        }
+    }
+
+    .login-left {
+        background: linear-gradient(135deg, #007bff, #0056b3);
+        flex: 1;
+        min-width: 360px;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .login-left h5 {
+        font-weight: bold;
+    }
+
+    .left-panel {
+        border: 2px dashed #fff;
+        /* dashed border */
+        border-top-left-radius: 12px;
+        /* only top-left corner */
+        border-bottom-left-radius: 12px;
+        /* only bottom-left corner */
+        border-top-right-radius: 0;
+        /* keep right side square */
+        border-bottom-right-radius: 0;
+        padding: 20px;
+        /* optional */
+    }
+
+    .p-icon-field-right>.p-inputtext {
+        padding-right: 2.5rem;
+        width: 100%;
+    }
+
+    .p-icon-field {
+        position: relative;
+        width: 100%;
+    }
+
+    .p-icon-field>.p-input-icon {
+        margin-top: -9px;
+    }
+
+    .right-box {
+        position: absolute;
+        top: 50%;
+        width: calc(100% - 3rem);
+        transform: translateY(-50%);
+    }
+
+    .login-right {
+        flex: 1.2;
+        background: #fff;
+        border-left: 1px solid #eee;
+    }
+
+    .show-password {
+        position: absolute;
+        right: 10px;
+        top: 38px;
+        font-size: 0.85rem;
+        color: #007bff;
+        cursor: pointer;
+    }
+
+    .reset-link {
+        color: #007bff;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+
+    .refresh-captcha-btn {
+        border: 1px solid gray;
+
+    }
+
+    .reset-link:hover {
+        text-decoration: underline;
+    }
+
+    /* Smooth fade + slide */
+    .fade-slide {
+        /* animation: fadeSlide 0.1s ease; */
+        width: 100%;
+    }
+
+    .input-otp {
+        background-color: #eeeeee;
+        text-align: center;
+        height: 50px;
+        width: 50px;
+        font-size: 24px;
+        font-weight: 700;
+        color: #000000;
+        border-radius: 5px;
+        border: 1px solid #e7e7e7;
+    }
+
+    .code-input {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        grid-column-gap: 24px;
+
+        div {
+            width: inherit;
+        }
+    }
+}
+
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media screen and (max-width: 769px) {
+    .login-right {
+        height: 100vh;
+    }
+}
+
+.right-box {
+    h3 {
+        font-family: SamsungSharpSans-Bold;
+        margin-bottom: 0px !important;
+    }
+
+    p {
+        font-family: SamsungSharpSans-Regular;
+        margin-bottom: 30px !important;
+    }
+}

@@ -1,0 +1,46 @@
+.file-upload-field label {
+    color: #2d2d2d;
+  }
+  
+  .custom-file-input {
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    padding: 6px;
+    transition: border-color 0.2s ease-in-out;
+  }
+  
+  .custom-file-input:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.25);
+  }
+  
+  /* .existing-files ul li:hover {
+    background-color: #f8f9fa;
+    border-radius: 4px;
+  } */
+  
+  .invalid-feedback {
+    color: #dc3545;
+    font-size: 0.875rem;
+  }
+  
+  .btn-group .p-button-text {
+    border: none;
+    font-size: 0.875rem;
+  }
+  
+  .text-primary i,
+  .text-danger i {
+    vertical-align: middle;
+  }
+  .upload-info {
+    font-size: 0.8rem; /* smaller text */
+    line-height: 1.2;
+    color: #6c757d; /* Bootstrap’s muted gray */
+  }
+  
+  .upload-info br {
+    content: "";
+    margin-bottom: 2px;
+    display: block;
+  }

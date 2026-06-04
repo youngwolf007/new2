@@ -1,0 +1,101 @@
+/* =========================================
+   Navbar Mode Control Styles (Shared with FormPage)
+   ========================================= */
+
+/* Mode Control Container */
+.mode-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Base Button Style */
+.mode-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    background: #fff;
+    color: #222;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mode-btn:hover {
+    background: #f8f9fa;
+}
+
+/* Primary Button (e.g., Fill, Enable Edit) */
+.mode-btn-primary {
+    background: #0d6efd;
+    color: #fff;
+    border-color: #0d6efd;
+}
+
+.mode-btn-primary:hover {
+    background: #0b5ed7;
+    border-color: #0b5ed7;
+}
+
+/* Dark Button (e.g., View Only, Disable Edit) */
+.mode-btn-dark {
+    background: #0f1724;
+    color: #fff;
+    border-color: #0f1724;
+}
+
+.mode-btn-dark:hover {
+    background: #1a2332;
+}
+
+/* Mode Indicator Base */
+.mode-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    /* Ensure indicator doesn't shrink */
+    flex-shrink: 0; 
+}
+
+/* Edit Mode Indicator (Candidate 'update' mode) */
+.mode-indicator-edit {
+    background: #fff9ec;
+    color: #b78600;
+    border: 1px solid #ffe58f;
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+/* Review Mode (HR Review button active state - mapped to green) */
+/* This is a helper style, as the Navbar component uses inline/tailwind for the HR review button, but this class can be used for consistency if needed. */
+.bg-green-600 { background-color: #16a34a; }
+.text-white { color: #fff; }
+.hover\:bg-green-700:hover { background-color: #15803d; }
+.border-green-600 { border-color: #16a34a; }
+
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .mode-controls {
+        flex-wrap: wrap;
+        /* Aligns controls neatly on smaller screens */
+        justify-content: flex-end; 
+    }
+}

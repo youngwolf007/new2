@@ -1,0 +1,48 @@
+.pi-config-form {
+    background-color: #fff;
+    padding: 20px;
+
+    .capsule-tabs {
+        display: flex;
+        flex-direction: column;
+        justify-content: start;
+        align-items: start;
+    }
+
+    .p-panel-content {
+        --bs-bg-opacity: 1;
+        background-color: rgba(var(--bs-light-rgb), var(--bs-bg-opacity)) !important;
+    }
+
+    .optional-chk {
+        .p-inputswitch {
+            position: relative;
+            left: -9px;
+        }
+
+        small {
+            position: relative;
+            left: -10px;
+        }
+    }
+
+    .p-badge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 5px;
+        text-align: center;
+        line-height: 11px;
+        font-size: 11px;
+        height: 20px;
+        background-color: #e9f2ff;
+        color: #3187ec;
+        border: 1px solid #3187ec;
+        padding: 0px 6px;
+    }
+
+    .p-inputswitch.p-highlight .p-inputswitch-slider,
+    .p-inputswitch:not(.p-disabled):has(.p-inputswitch-input:hover).p-highlight .p-inputswitch-slider {
+        background: #1ac964;
+    }
+}

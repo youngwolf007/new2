@@ -1,0 +1,179 @@
+/* Avatar */
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #000000, #2c353e);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* Upload Box */
+.upload-box {
+    border: 2px dashed #d1d5db;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-box:hover {
+    border-color: #000000;
+    background: #f9fafb;
+}
+
+.upload-icon {
+    font-size: 2rem;
+    color: #4f46e5;
+}
+
+/* Hidden Input */
+.upload-input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    left: 0;
+    top: 0;
+    cursor: pointer;
+}
+
+/* File Row */
+.file-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    background: #fafafa;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.status-success {
+    background: #22c55e;
+    color: white;
+}
+
+.status-danger {
+    background: #ef4444;
+    color: white;
+}
+
+.status-warning {
+    background: #f59e0b;
+    color: black;
+}
+
+.status-secondary {
+    background: #6b7280;
+    color: white;
+}
+
+/* Remove Icon */
+.remove-icon {
+    cursor: pointer;
+    color: #ef4444;
+}
+
+/* DataTable Scroll */
+.datatable-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.datatable-scroll .p-datatable-wrapper {
+    overflow-x: auto;
+}
+
+.datatable-scroll .p-datatable-thead>tr>th,
+.datatable-scroll .p-datatable-tbody>tr>td {
+    white-space: nowrap;
+    min-width: fit-content;
+}
+
+.datatable-scroll .p-datatable-thead>tr>th:first-child,
+.datatable-scroll .p-datatable-tbody>tr>td:first-child {
+    min-width: fit-content;
+}
+
+.datatable-scroll .p-datatable-thead>tr>th:last-child,
+.datatable-scroll .p-datatable-tbody>tr>td:last-child {
+    min-width: fit-content;
+}
+
+/* Inline edit inputs */
+.datatable-scroll .form-control-sm {
+    font-size: 12px;
+    padding: 2px 6px;
+    line-height: 1.5;
+}
+
+/* Validation error styles */
+.datatable-scroll .is-invalid,
+.datatable-scroll .p-invalid .p-inputtext {
+    border-color: #dc3545 !important;
+    background-color: #fff8f8;
+}
+
+.datatable-scroll .text-danger {
+    font-size: 11px;
+    margin-top: 2px;
+    display: block;
+}
+
+/* Row-level highlighting */
+.row-error {
+    background-color: #fff8f8 !important;
+}
+
+.row-warning {
+    background-color: #fffdf0 !important;
+}
+
+/* Disable all row hover effects */
+.datatable-scroll .p-datatable-tbody>tr:hover {
+    background: transparent !important;
+    color: unset !important;
+}
+
+/* Highlight row being edited */
+.datatable-scroll .p-datatable-row-editing {
+    background: #e8f0fe !important;
+}
+.datatable-scroll .p-datatable-row-editing:hover {
+    background: #e8f0fe !important;
+    color: unset !important;
+}
+
+/* PrimeReact dropdown in table */
+.datatable-scroll .p-dropdown {
+    min-width: 120px;
+}
+
+.datatable-scroll .p-dropdown.p-invalid {
+    border-color: #dc3545 !important;
+}
+
+/* PrimeReact InputNumber in table */
+.datatable-scroll .p-inputnumber.p-invalid .p-inputtext {
+    border-color: #dc3545 !important;
+}
+
+/* Hide PrimeReact row edit icon on locked rows */
+.row-locked .p-datatable-row-editor-init {
+    display: none;
+}

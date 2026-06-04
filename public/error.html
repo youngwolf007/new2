@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="%PUBLIC_URL%/assets/img/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Web site created using create-react-app" />
+  <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+  <title>SAMSUNG | HRMS</title>
+  <link href="%PUBLIC_URL%/assets/css/font-awesome.min.css" rel="stylesheet" />
+  <link href="%PUBLIC_URL%/assets/fonts/remixicon.css" rel="stylesheet" />
+  <link href="%PUBLIC_URL%/assets/css/animate.min.css" rel="stylesheet">
+  <link href="%PUBLIC_URL%/assets/css/style.css" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f6f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+    }
+
+
+    .error-container {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      padding: 48px 56px;
+      max-width: 520px;
+      width: 92%;
+      text-align: center;
+    }
+
+
+    .logo-wrap {
+      margin-bottom: 32px;
+    }
+
+
+    .logo-wrap img {
+      height: 36px;
+    }
+
+
+    .error-code {
+      font-size: 80px;
+      font-weight: 700;
+      color: #1428A0;
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+
+
+    .error-title {
+      font-size: 22px;
+      font-weight: 600;
+      margin: 12px 0 8px;
+      color: #222;
+    }
+
+
+    .error-message {
+      font-size: 15px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+
+    .btn-home {
+      display: inline-block;
+      background: #1428A0;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 32px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+
+    .btn-home:hover {
+      background: #0f1f7a;
+    }
+
+
+    .divider {
+      border: none;
+      border-top: 1px solid #e8eaf0;
+      margin: 32px 0 24px;
+    }
+
+
+    .footer-note {
+      font-size: 13px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <div class="error-container">
+    <div class="logo-wrap">
+      <img src="%PUBLIC_URL%/assets/img/samsung_logo.svg" alt="Samsung" />
+    </div>
+
+
+    <div class="error-code" id="errorCode">500</div>
+    <div class="error-title" id="errorTitle">Something went wrong</div>
+    <p class="error-message" id="errorMessage">
+      An unexpected error occurred. Please try again later or contact your system administrator if the problem persists.
+    </p>
+
+
+    <a href="%PUBLIC_URL%" class="btn-home">Go to Dashboard</a>
+
+
+    <hr class="divider" />
+    <p class="footer-note">SAMSUNG &mdash; Human Resource Management System</p>
+  </div>
+
+
+  <script src="%PUBLIC_URL%/assets/js/error-page.js"></script>
+</body>
+</html>

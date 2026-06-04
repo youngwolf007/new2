@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="9" height="11" viewBox="0 0 9 11">
+  <g id="bar-chart" transform="translate(-5.5 -3.5)">
+    <line id="Line_6" data-name="Line 6" y1="6" transform="translate(10 8)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+    <line id="Line_7" data-name="Line 7" y1="10" transform="translate(14 4)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+    <line id="Line_8" data-name="Line 8" y1="2" transform="translate(6 12)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  </g>
+</svg>
