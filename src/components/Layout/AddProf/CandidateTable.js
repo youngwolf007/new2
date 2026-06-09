@@ -3,6 +3,7 @@ import { DataTable } from "primereact/datatable";
 import { Column } from "primereact/column";
 import { Dropdown } from "primereact/dropdown";
 import { InputNumber } from "primereact/inputnumber";
+import { AutoComplete } from "primereact/autocomplete";
 import { StatusCell } from "./StatusCell";
 import { ResumeCell } from "./ResumeCell";
 import { isRowEditable, validateRow } from "./validators";
@@ -12,10 +13,11 @@ const shouldAutoEdit = (row) => !row.applicationCode && !row.isLoading;
 
 export const CandidateTable = ({
     data, handleDeleteClick, handleReUpload, saveRow,
-    locationOptions, vendorList, role, toastRef
+    locationOptions, primarySkillsOptions, vendorList, role, toastRef
 }) => {
     const [rowFormData, setRowFormData] = useState({});
     const [editErrors, setEditErrors] = useState({});
+    const [skillSuggestions, setSkillSuggestions] = useState({});
 
     // Seed rowFormData when an editable row appears; clean up rows removed from data
     useEffect(() => {
@@ -27,6 +29,13 @@ export const CandidateTable = ({
                     next[row.id] = { ...row };
                 }
             });
+            Object.keys(next).forEach(id => {
+                if (!data.find(r => String(r.id) === String(id))) delete next[id];
+            });
+            return next;
+        });
+        setSkillSuggestions(prev => {
+            const next = { ...prev };
             Object.keys(next).forEach(id => {
                 if (!data.find(r => String(r.id) === String(id))) delete next[id];
             });
@@ -67,6 +76,7 @@ export const CandidateTable = ({
         }
         setEditErrors(prev => { const n = { ...prev }; delete n[row.id]; return n; });
         setRowFormData(prev => { const n = { ...prev }; delete n[row.id]; return n; });
+        setSkillSuggestions(prev => { const n = { ...prev }; delete n[row.id]; return n; });
         await saveRow(row);
     };
 
@@ -84,18 +94,14 @@ export const CandidateTable = ({
         );
         const e = editErrors[row.id]?.name;
         const val = row.name ?? "";
-        const initials = val ? val.split(" ").map(n => n[0]).join("").toUpperCase() : "NA";
         return (
-            <div className="d-flex align-items-start gap-2" style={{ minWidth: '220px' }}>
-                <div className="avatar" style={{ flexShrink: 0, marginTop: '6px' }}>{initials}</div>
-                <div style={{ minWidth: '80px', width: '100%' }}>
-                    <input
-                        className={`form-control form-control-sm ${e ? 'is-invalid' : ''}`}
-                        value={val}
-                        onChange={ev => handleFieldChange(row.id, "name", ev.target.value)}
-                    />
-                    {e && <small className="text-danger">{e}</small>}
-                </div>
+            <div style={{ minWidth: '160px' }}>
+                <input
+                    className={`form-control form-control-sm ${e ? 'is-invalid' : ''}`}
+                    value={val}
+                    onChange={ev => handleFieldChange(row.id, "name", ev.target.value)}
+                />
+                {e && <small className="text-danger">{e}</small>}
             </div>
         );
     };
@@ -185,13 +191,56 @@ export const CandidateTable = ({
     };
 
     const skillsCell = (row) => {
+        if (row.isLoading) return <span className="text-muted">-</span>;
         const skills = Array.isArray(row.skills) ? row.skills : [];
-        if (!skills.length) return <span className="text-muted">-</span>;
+
+        if (!shouldAutoEdit(row)) {
+            if (!skills.length) return <span className="text-muted">-</span>;
+            return (
+                <div className="d-flex flex-wrap gap-1">
+                    {skills.map((s, i) => (
+                        <span key={i} className="badge bg-secondary" style={{ fontSize: '11px' }}>{s}</span>
+                    ))}
+                </div>
+            );
+        }
+
+        const searchSkills = (e) => {
+            const query = e.query.toLowerCase();
+            setSkillSuggestions(prev => ({
+                ...prev,
+                [row.id]: (primarySkillsOptions || [])
+                    .filter(s => s.toLowerCase().includes(query) && !skills.includes(s))
+                    .sort((a, b) => a > b ? 1 : -1),
+            }));
+        };
+
+        const addSkill = (skill) => {
+            if (skill && !skills.includes(skill)) {
+                handleFieldChange(row.id, "skills", [...skills, skill]);
+            }
+        };
+
+        const handleKeyDown = (e) => {
+            if (e.key === "Enter" && e.target.value.trim()) {
+                e.preventDefault();
+                addSkill(e.target.value.trim());
+                e.target.value = "";
+            }
+        };
+
         return (
-            <div className="d-flex flex-wrap gap-1">
-                {skills.map((s, i) => (
-                    <span key={i} className="badge bg-secondary" style={{ fontSize: '11px' }}>{s}</span>
-                ))}
+            <div style={{ minWidth: '200px' }}>
+                <AutoComplete
+                    value={skills}
+                    multiple
+                    completeMethod={searchSkills}
+                    suggestions={skillSuggestions[row.id] || []}
+                    onChange={e => handleFieldChange(row.id, "skills", e.value)}
+                    onSelect={e => addSkill(e.value)}
+                    onKeyDown={handleKeyDown}
+                    placeholder={skills.length ? "" : "Type to search or add"}
+                />
             </div>
         );
     };

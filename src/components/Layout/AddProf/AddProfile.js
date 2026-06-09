@@ -428,6 +428,7 @@ if (reuploadTargetId) {
                     handleDeleteClick={handleDeleteClick}
                     handleReUpload={handleReUpload}
                     locationOptions={locationOptions}
+                    primarySkillsOptions={primarySkillsOptions}
                     vendorList={vendorList}
                     role={role}
                     toastRef={toast}
