@@ -1,0 +1,223 @@
+/* Avatar */
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #000000, #2c353e);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+/* Upload Box */
+.upload-box {
+    border: 2px dashed #d1d5db;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-box:hover {
+    border-color: #000000;
+    background: #f9fafb;
+}
+
+.upload-icon {
+    font-size: 2rem;
+    color: #4f46e5;
+}
+
+/* Hidden Input */
+.upload-input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    left: 0;
+    top: 0;
+    cursor: pointer;
+}
+
+/* File Row */
+.file-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    background: #fafafa;
+}
+
+/* All Status Badges */
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.status-success {
+    background: #22c55e;
+    color: white;
+}
+
+.status-danger {
+    background: #ef4444;
+    color: white;
+}
+
+.status-warning {
+    background: #f59e0b;
+    color: black;
+}
+
+.status-secondary {
+    background: #6b7280;
+    color: white;
+}
+
+/* Remove Icon */
+.remove-icon {
+    cursor: pointer;
+    color: #ef4444;
+}
+
+/* DataTable Scroll */
+.datatable-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.datatable-scroll .p-datatable-wrapper {
+    overflow-x: auto;
+}
+
+.datatable-scroll .p-datatable-thead>tr>th,
+.datatable-scroll .p-datatable-tbody>tr>td {
+    white-space: nowrap;
+    min-width: fit-content;
+
+    .form-control {
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        padding: 2px 5px;
+        line-height: 1.6;
+        border-color: #ced4da !important;
+        border-radius: 4px !important;
+    }
+}
+
+.datatable-scroll .p-datatable-thead>tr>th:first-child,
+.datatable-scroll .p-datatable-tbody>tr>td:first-child {
+    min-width: fit-content;
+}
+
+.datatable-scroll .p-datatable-thead>tr>th:last-child,
+.datatable-scroll .p-datatable-tbody>tr>td:last-child {
+    min-width: fit-content;
+}
+
+/* Editing row highlight */
+.editing-row > td {
+    background-color: #f0f4ff !important;
+    border-top: 1px solid #c7d7fb !important;
+    border-bottom: 1px solid #c7d7fb !important;
+}
+
+/* Edit cell input */
+.edit-cell-input {
+    width: 100%;
+    min-width: 90px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1.5px solid #6366f1;
+    border-radius: 6px;
+    outline: none;
+    background: #fff;
+    color: #1e293b;
+    transition: box-shadow 0.15s;
+}
+
+.edit-cell-input:focus {
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    border-color: #4f46e5;
+}
+
+/* Cell value (view mode) */
+.cell-value {
+    font-size: 13px;
+    color: #334155;
+}
+
+.cell-empty {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+/* Action buttons */
+.action-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.action-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1.5px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    background: transparent;
+}
+
+.action-btn:active {
+    transform: scale(0.92);
+}
+
+.action-btn--edit {
+    border-color: #0ea5e9;
+    color: #0ea5e9;
+}
+
+.action-btn--edit:hover {
+    background: #e0f2fe;
+}
+
+.action-btn--save {
+    border-color: #22c55e;
+    color: #22c55e;
+}
+
+.action-btn--save:hover {
+    background: #dcfce7;
+}
+
+.action-btn--cancel {
+    border-color: #94a3b8;
+    color: #64748b;
+}
+
+.action-btn--cancel:hover {
+    background: #f1f5f9;
+}
+
+.action-btn--delete {
+    border-color: #f87171;
+    color: #ef4444;
+}
+
+.action-btn--delete:hover {
+    background: #fee2e2;
+}

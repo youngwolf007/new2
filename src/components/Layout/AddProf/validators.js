@@ -41,10 +41,6 @@ export const validateRow = (row, role) => {
     } else if (row.totalExpValue < 0) {
         errors.totalExp = "Experience cannot be negative";
     }
-    if (!row.totalExpUnit) {
-        errors.totalExp = "Experience Unit is mandatory";
-    }
-
     // --- Relevant Experience ---
     if (row.relevantExpValue == null || row.relevantExpValue === "") {
         errors.relevantExp = "Relevant Experience is mandatory";
@@ -63,10 +59,6 @@ export const validateRow = (row, role) => {
     } else if (row.noticePeriodValue < 0) {
         errors.noticePeriod = "Notice period cannot be negative";
     }
-    if (!row.noticePeriodUnit) {
-        errors.noticePeriod = "Notice Period Unit is mandatory";
-    }
-
     // --- RateCard ---
     if (row.rateCardValue == null || row.rateCardValue === "") {
         errors.rateCard = "RateCard is mandatory";

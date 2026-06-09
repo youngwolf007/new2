@@ -73,6 +73,12 @@
     "cpy-cli": "^6.0.0",
     "cross-env": "^10.1.0",
     "dotenv": "^17.2.3",
-    "env-cmd": "^11.0.0"
+    "env-cmd": "^11.0.0",
+    "msw": "^2.14.6"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
   }
 }
