@@ -285,8 +285,10 @@ export const CandidateTable = ({
             <DataTable
                 value={displayData}
                 dataKey="id"
-                responsiveLayout="scroll"
+                scrollable
+                scrollHeight="flex"
                 className="datatable-scroll"
+                tableStyle={{ minWidth: '1500px' }}
                 emptyMessage="No candidates yet. Upload resumes to get started."
                 rowClassName={(row) => {
                     if (row.status === "missing") return "row-error";
@@ -295,21 +297,21 @@ export const CandidateTable = ({
                     return "";
                 }}
             >
-                <Column header="Full Name"    body={nameCell} />
-                <Column header="Email"        style={{ minWidth: '200px' }} body={row => textCell(row, "email", "email", { minWidth: '185px' })} />
-                <Column header="Contact"      style={{ minWidth: '160px' }} body={row => textCell(row, "contact", "text",  { minWidth: '145px' })} />
-                <Column header="Location"     body={row => dropdownCell(row, "location", locationOptions, "title", "location")} />
-                <Column header="Total Exp."   style={{ width: '120px' }} body={row => numberUnitCell(row, "totalExpValue", "totalExpUnit", "totalExp", true)} />
-                <Column header="Relevant Exp."style={{ width: '120px' }} body={row => numberUnitCell(row, "relevantExpValue", "relevantExpUnit", "relevantExp", true)} />
-                <Column header="Notice Period" style={{ width: '120px' }} body={row => numberUnitCell(row, "noticePeriodValue", "noticePeriodUnit", "noticePeriod", true)} />
-                <Column header="RateCard"     style={{ width: '105px' }} body={row => numberCell(row, "rateCardValue", "rateCard", { min: 0, prefix: "₹" })} />
+                <Column header="Full Name"     style={{ minWidth: '160px' }} body={nameCell} />
+                <Column header="Email"         style={{ minWidth: '200px' }} body={row => textCell(row, "email", "email", { minWidth: '185px' })} />
+                <Column header="Contact"       style={{ minWidth: '150px' }} body={row => textCell(row, "contact", "text", { minWidth: '135px' })} />
+                <Column header="Location"      style={{ minWidth: '160px' }} body={row => dropdownCell(row, "location", locationOptions, "title", "location")} />
+                <Column header="Total Exp."    style={{ minWidth: '120px' }} body={row => numberUnitCell(row, "totalExpValue", "totalExpUnit", "totalExp", true)} />
+                <Column header="Relevant Exp." style={{ minWidth: '130px' }} body={row => numberUnitCell(row, "relevantExpValue", "relevantExpUnit", "relevantExp", true)} />
+                <Column header="Notice Period" style={{ minWidth: '130px' }} body={row => numberUnitCell(row, "noticePeriodValue", "noticePeriodUnit", "noticePeriod", true)} />
+                <Column header="RateCard"      style={{ minWidth: '110px' }} body={row => numberCell(row, "rateCardValue", "rateCard", { min: 0, prefix: "₹" })} />
                 {role === "PMG" && (
-                    <Column header="Vendor" body={row => <span className="badge bg-info text-dark">{row.vendor?.title || "-"}</span>} />
+                    <Column header="Vendor" style={{ minWidth: '140px' }} body={row => <span className="badge bg-info text-dark">{row.vendor?.title || "-"}</span>} />
                 )}
-                <Column header="Skills"  body={skillsCell} />
-                <Column header="Status"  body={row => <StatusCell row={row} />} />
-                <Column header="Resume"  body={row => <ResumeCell row={row} toastRef={toastRef} />} />
-                <Column header="Actions" body={actionsBody} />
+                <Column header="Skills"  style={{ minWidth: '220px' }} body={skillsCell} />
+                <Column header="Status"  style={{ minWidth: '100px' }} body={row => <StatusCell row={row} />} />
+                <Column header="Resume"  style={{ minWidth: '120px' }} body={row => <ResumeCell row={row} toastRef={toastRef} />} />
+                <Column header="Actions" style={{ minWidth: '100px' }} body={actionsBody} />
             </DataTable>
         </div>
     );

@@ -92,27 +92,11 @@
 /* DataTable Scroll */
 .datatable-scroll {
     max-width: 100%;
-    overflow-x: auto;
-}
-
-.datatable-scroll .p-datatable-wrapper {
-    overflow-x: auto;
 }
 
 .datatable-scroll .p-datatable-thead>tr>th,
 .datatable-scroll .p-datatable-tbody>tr>td {
     white-space: nowrap;
-    min-width: fit-content;
-}
-
-.datatable-scroll .p-datatable-thead>tr>th:first-child,
-.datatable-scroll .p-datatable-tbody>tr>td:first-child {
-    min-width: fit-content;
-}
-
-.datatable-scroll .p-datatable-thead>tr>th:last-child,
-.datatable-scroll .p-datatable-tbody>tr>td:last-child {
-    min-width: fit-content;
 }
 
 /* Inline edit inputs */
